@@ -105,17 +105,17 @@ The most common questions.
 
 + **Configure rofi?**
 	
-	- Rofi Application Launcher:
+	+ Rofi Application Launcher:
 		
-		- `awesome/configuration/rofi/appmenu/rofi.rasi`
+		+ `awesome/configuration/rofi/appmenu/rofi.rasi`
 
-	- Rofi Web Search:
+	+ Rofi Web Search:
 		
-		- `awesome/configuration/rofi/global/rofi.rasi`
+		+ `awesome/configuration/rofi/global/rofi.rasi`
 
-	- Rofi Web Search History file:
+	+ Rofi Web Search History file:
 		
-		- `awesome/configuration/rofi/global/history.txt`
+		+ `awesome/configuration/rofi/global/history.txt`
 
 
 ### How Tos
@@ -140,15 +140,15 @@ Switch to 24-hour mode or vice-versa by editing `awesome/configuration/config.lu
 
 + If it's too small/big: 
 
-Read the [FAQs](#faqs).
+	+ Read the [FAQs](#faqs).
 
 + If it's not launching:
 
-Regenerate your locale. How? Duckduckgo is your friend.
+	+ Regenerate your locale. How? Duckduckgo is your friend.
 
 + If its font is broken?
 
-Install the [recommended fonts](#recommended-fonts).
+	+ Install the [recommended fonts](#recommended-fonts).
 
 > How to fix scaling?
 
@@ -307,17 +307,20 @@ The titlebar module is quite flexible (and messy). You can set the titlebar's po
 
 1. Open `awesome/modules/titlebar.lua`.
 2. Find the `Customize` block.
-3. You can customize the titlebar of a client using its `class`, `instance` or `name`. Use `xprop` to get the needed value.
+3. You can customize the titlebar of a client using its `class`, `type`, `role`, `instance` or `name`. Use `xprop` to get the needed value.
 
-	For example, let's create a customized titlebar for kitty terminal that has a class name `kitty`:
+	For example, let's create a customized titlebar for kitty and xterm terminal emulator:
 
 	```lua
 	if c.class == "kitty" then
-		decorate_titlebar(c, 'right', '#ff00ff', 20)
+		-- Create a left-side vertical titlebar with black color
+		create_vertical_bar(c, buttons, 'left', '#000000', beautiful.titlebar_size)
+	elseif c.class == "XTerm" then
+		-- Create a horizontal top titlebar with purple color
+		create_horizontal_bar(c, buttons, 'top', '#FF00FF', beautiful.titlebar_size)
 	end
 	```
 
-	The class `kitty` will have a purple-colored right titlebar with a size of 20 pixels
 
 #### Menu Module
 
@@ -337,14 +340,14 @@ Yes, this is somewhat useless when we're using a tiling window manager, buuut...
 	- <kbd>escape</kbd>, <kbd>x</kbd>, <kbd>q</kbd> to close exit screen.
 
 - Note:
-	- Holding down the <kbd>XF86PowerOff</kbd> button will probably power off your machine without showing the exit screen module if you're not using any power management program like `xfce4-power-manager`. To fix that:
+	- Holding down the <kbd>XF86PowerOff</kbd> button will probably power off your machine without showing the exit screen module. If you can reproduced this problem, fix it by:
 
 		For **systemd** users:
 
 		1. Open the `logind.conf`.
 
 			```bash
-			# You need a root privilege to edit this
+			# You need a root privilege to edit this file
 			$ ${EDITOR} /etc/systemd/logind.conf
 			```
 		2. Uncomment and set the `HandlePowerKey` to `ignore`.
