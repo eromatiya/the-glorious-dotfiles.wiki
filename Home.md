@@ -9,7 +9,7 @@ You must install these!
 | Name | Description | Why/Where is it needed? |
 | --- | --- | --- |
 | [`awesome-git`](https://github.com/awesomeWM/awesome) |  Highly configurable framework window manager | Isn't it obvious? |
-| [`rofi-git`](https://github.com/davatorium/rofi) | Window switcher, application launcher and dmenu replacement | Application launcher |
+| [`rofi`](https://github.com/davatorium/rofi) | Window switcher, application launcher and dmenu replacement | Application launcher |
 | [`picom-git`](https://github.com/yshui/picom) | A compositor for X11 | A compositor with kawase-blur |
 | [`inter-font`](https://github.com/rsms/inter/) | A typeface specially designed for user interfaces | Setup font | 
 
