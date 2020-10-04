@@ -306,18 +306,20 @@ Another fruit of my boredom.
 The titlebar module is quite flexible (and messy). You can set the titlebar's position, color, and size for each client differently.
 
 1. Open `awesome/modules/titlebar.lua`.
-2. Find the `Customize` block.
-3. You can customize the titlebar of a client using its `class`, `type`, `role`, `instance` or `name`. Use `xprop` to get the needed value.
+2. Find the `request::titlebars` signal.
+3. You can customize the titlebar of a client using its `class`, `type`, `role`, `instance` or `name`. Use `xprop` to get the needed identifier.
 
 	For example, let's create a customized titlebar for kitty and xterm terminal emulator:
 
 	```lua
 	if c.class == "kitty" then
 		-- Create a left-side vertical titlebar with black color
-		create_vertical_bar(c, buttons, 'left', '#000000', beautiful.titlebar_size)
+		-- Position can be 'left' and 'right'
+		create_vertical_bar(c, 'left', '#000000', beautiful.titlebar_size)
 	elseif c.class == "XTerm" then
 		-- Create a horizontal top titlebar with purple color
-		create_horizontal_bar(c, buttons, 'top', '#FF00FF', beautiful.titlebar_size)
+		-- Position can be 'top' and 'bottom'
+		create_horizontal_bar(c, 'top', '#FF00FF', beautiful.titlebar_size)
 	end
 	```
 
