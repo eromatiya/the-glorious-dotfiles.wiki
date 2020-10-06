@@ -384,6 +384,10 @@ Yes, this is somewhat useless when we're using a tiling window manager, buuut...
 
 ### Extras
 
++ Set profile picture
+
+The setup will look for your profile picture. Set it using [`mugshot`](https://github.com/bluesabre/mugshot).
+
 + Rice Qt5 apps on non Plasma environment
 
 	1. Install `qt5ct` and `qt5-styleplugins`. We need these tools to [configure Qt5 apps under environments other than KDE Plasma](https://wiki.archlinux.org/index.php/Qt#Configuration_of_Qt5_apps_under_environments_other_than_KDE_Plasma). `qt5ct` provides a Qt5 QPA independent of the desktop environment and a configuration utility.
